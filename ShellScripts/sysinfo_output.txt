@@ -1,0 +1,21 @@
+===== System Information Report =====
+Name: Samarthya Jaiswal
+Roll Number: 2601630016
+Date: Tue Dec  1 16:48:20 UTC 2026
+
+--- CPU ---
+CPU(s):                                  32
+Model name:                              AMD Ryzen 9 8940HX with Radeon Graphics
+Core(s) per socket:                      16
+
+--- Memory ---
+Total: 7.4Gi
+Used: 659Mi
+
+--- Top 3 Processes by CPU ---
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+systemd+      64  0.0  0.1  22416 14464 ?        Ss   16:19   0:00 /usr/lib/systemd/systemd-resolved
+syslog       208  0.0  0.0 220548  5608 ?        Ssl  16:19   0:00 /usr/sbin/rsyslogd -n -iNONE
+root         492  0.0  0.0   8644  5624 ?        Ss   16:19   0:00 login -- hidden
+
+Report generated successfully.
