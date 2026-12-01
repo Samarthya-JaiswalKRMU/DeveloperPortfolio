@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samarthya Jaiswal | B.Tech CSE (AI &amp; Robotics)</title>
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-card: #1c222b;
+      --border-color: #30363d;
+      --text-primary: #f0f6fc;
+      --text-secondary: #9ca3af;
+      --accent: #34d399;
+      --accent-hover: #10b981;
+      --badge-bg: rgba(52, 211, 153, 0.12);
+      --badge-border: rgba(52, 211, 153, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header Section */
+    header {
+      background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 56px 0 44px;
+    }
+
+    .hero-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--accent);
+      background-color: var(--bg-card);
+    }
+
+    .hero-info h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .hero-meta {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+
+    /* Main Sections */
+    main {
+      padding: 40px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    .about-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 22px 24px;
+      color: #d1d5db;
+      font-size: 1.02rem;
+    }
+
+    /* Skills Badges */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-badge {
+      background-color: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--accent);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .project-card.featured {
+      border-color: rgba(52, 211, 153, 0.5);
+      background-color: var(--bg-card);
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-item {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container hero-wrapper">
+      <img
+        src="https://lh3.googleusercontent.com/gg-dl/AHiVA1k93VHCWZPX7S2r-bpJk_cUeem6Hyi6GCGwiIPms1JCYdFRQQyoBTCwcFNhIVJQ_moISttcQMqb32_PHSuupLeVq14CGJyUxtwEPdHbrEc8zS7v4Kf-CHOjt2L15XR6nhkNBQ8KcmhE4Wj2fyCvfCm_FzC_GeJPP6GxqZTHMMB2M7lR=s0"
+        alt="Samarthya Jaiswal"
+        class="avatar"
+      />
+      <div class="hero-info">
+        <h1>Samarthya Jaiswal</h1>
+        <p class="hero-subtitle">B.Tech CSE (Artificial Intelligence &amp; Robotics)</p>
+        <p class="hero-meta">K.R. Mangalam University (KRMU) &bull; Batch 2026–2030 (First Year)</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- About Me Section -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about-card">
+        <p>
+          I am a first-year Computer Science Engineering student at K.R. Mangalam University specializing in Artificial Intelligence and Robotics. With hands-on experience in Python, C++, game quality assurance testing, 3D modelling, and robotics simulation, I enjoy building practical software, automation tools, and intelligent systems.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <span class="skill-badge">Python (Intermediate)</span>
+        <span class="skill-badge">C++ (Intermediate)</span>
+        <span class="skill-badge">HTML5 &amp; CSS3</span>
+        <span class="skill-badge">Git &amp; GitHub</span>
+        <span class="skill-badge">Gazebo (Robotics Simulation)</span>
+        <span class="skill-badge">Blender (3D Modelling)</span>
+        <span class="skill-badge">AI Fundamentals</span>
+        <span class="skill-badge">Game Testing &amp; QA</span>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card featured">
+          <div>
+            <span class="project-tag">Featured Capstone</span>
+            <h3>DeveloperPortfolio</h3>
+            <p>
+              My personal developer portfolio website, dark-mode technical resume, and semester-wise learning roadmap hosted on GitHub Pages.
+            </p>
+          </div>
+          <a
+            href="https://github.com/Samarthya-JaiswalKRMU/DeveloperPortfolio"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+          >
+            View on GitHub &rarr;
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-tag">Automation &amp; Hardware</span>
+            <h3>Automatic Street Lamps</h3>
+            <p>
+              Sensor-driven automated street-lighting prototype designed to optimize energy usage through ambient light detection.
+            </p>
+          </div>
+          <a
+            href="https://github.com/Samarthya-JaiswalKRMU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+          >
+            Explore GitHub &rarr;
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-tag">Safety &amp; Monitoring</span>
+            <h3>Safe Home Monitor (SHM)</h3>
+            <p>
+              Smart home-monitoring concept focused on real-time safety alerts, environmental tracking, and access awareness.
+            </p>
+          </div>
+          <a
+            href="https://github.com/Samarthya-JaiswalKRMU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+          >
+            Explore GitHub &rarr;
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-tag">Networking &amp; Utilities</span>
+            <h3>Network Blocker &amp; Academic Tools</h3>
+            <p>
+              Utility programs covering network access control alongside Python/C++ tools for incentive calculation and academic grading.
+            </p>
+          </div>
+          <a
+            href="https://github.com/Samarthya-JaiswalKRMU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+          >
+            Explore GitHub &rarr;
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="contact-label">GitHub</span>
+          <a
+            href="https://github.com/Samarthya-JaiswalKRMU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-value"
+          >
+            https://github.com/Samarthya-JaiswalKRMU
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">LinkedIn</span>
+          <a
+            href="https://www.linkedin.com/in/samarthya-jaiswal-0aba88430/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-value"
+          >
+            https://www.linkedin.com/in/samarthya-jaiswal-0aba88430/
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:samarthya2008.jaiswal@gmail.com" class="contact-value">
+            samarthya2008.jaiswal@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Samarthya Jaiswal &bull; Built for GitHub Pages
+    </div>
+  </footer>
+
+</body>
+</html>
